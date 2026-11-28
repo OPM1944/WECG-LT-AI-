@@ -33,7 +33,7 @@ npm start
 
 ### Windows 桌面版
 
-1. 完整解压团队提供的 Windows x64 ZIP。
+1. 完整解压团队提供的 Windows x64 ZIP（下载链接https://pan.quark.cn/s/b429cd919f6b）。
 2. 双击 `创建桌面图标.cmd`，以后从桌面打开 **WECG-LT**。也可以直接运行 `WECG-LT.exe`。
 3. 点击「用示例体验」，或导入心电照片、波形文件。
 
