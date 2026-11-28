@@ -1,0 +1,7 @@
+{
+  "name": "wecg-lt-desktop",
+  "productName": "WECG-LT 房颤风险筛查",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.cjs"
+}
