@@ -1,115 +1,135 @@
-# WECG-LT
+<img src="desktop/WECG-LT-icon.png" alt="WECG-LT 图标" width="88" />
 
-### AI-Driven ECG Analysis & Optical Computing Platform
+# WECG-LT 房颤风险筛查
 
-WECG-LT 是一个融合人工智能、心电信号智能分析与光计算技术的综合性科研与应用平台。项目围绕智能心电分析、数据处理、模型推理、光计算系统设计及仿真验证等方向展开，致力于构建集数据管理、智能分析、计算仿真与科研验证于一体的软件平台。
+**AI-Driven ECG Analysis & Optical Computing Platform**
 
----
+WECG-LT 是面向科研、教学和项目演示的心电分析软件。它可以读取数字心电波形，也可以从心电照片中还原波形，再用 WECG-L3 模型给出房颤筛查提示。项目提供网页、Windows 便携应用和微信小程序，并保留 LTsim 光计算仿真回放和现场演示入口。
 
-## 1. 项目介绍（Introduction）
+## 功能
 
-WECG-LT 面向人工智能与新型计算技术的交叉应用，重点关注心电信号智能分析和光计算技术两个方向。
+| 功能 | 说明 |
+| --- | --- |
+| 数字波形分析 | 导入符合规格的 JSON 或 CSV，展示心电波形、心搏位置和模型结果。 |
+| 心电图片还原 | 支持 PNG 和 JPEG。框选连续的Ⅱ导联曲线后，服务核对刻度、减弱网格干扰并还原数字波形。用户确认预览后再分析。 |
+| 结果与记录 | 展示筛查提示、模型得分和心电波形。手动保存的记录保存在当前客户端的本地存储中。 |
+| 专业版 | 查看公开样例、参考标签、严格 uint4 推理结果和已保存的 LTsim 仿真结果。 |
+| 实时 LTsim 演示 | 通过独立的 WSL 和 Docker 环境运行原工程，在光计算模拟器中重新执行公开样例。 |
 
-平台以人工智能模型为核心，结合心电数据处理、信号分析与结果可视化能力，为心电相关科研探索提供软件支持。同时，整合光计算设计、建模与仿真工具，结合 LISIM 等相关平台，探索光计算架构与人工智能算法的协同应用。
+模型输入为 **10 秒连续Ⅱ导联 ECG**，采样率 **250 Hz**，共 **2,500 个采样点**，单位为 **mV**。建议先点击首页的「用示例体验」，再用自己的数据测试导入流程。
 
-项目采用模块化设计思路，支持不同功能模块的独立开发、集成与持续迭代。
+## 快速开始
 
-## 2. 核心功能（Core Features）
+### 网页端
 
-### 2.1 智能心电分析
+安装 Node.js 和 npm。`package.json` 要求 Node.js 20.9 及以上，服务器镜像使用 Node.js 24。在项目根目录执行以下命令。
 
-- 心电数据导入与管理
-- 心电波形展示与可视化
-- 心电信号预处理
-- 人工智能模型推理
-- 心电分析结果展示
-- 历史分析记录管理
+```bash
+npm install
+npm start
+```
 
-### 2.2 人工智能模型
+浏览器打开 [大众版](http://127.0.0.1:8765/)、[原版](http://127.0.0.1:8765/classic/) 或 [专业版](http://127.0.0.1:8765/#professional)。也可以从网页顶部切换版本。
 
-- 心电信号智能识别与分析
-- 模型推理接口集成
-- 模型服务管理
-- 分析结果结构化展示
-- 后续模型更新与扩展
+### Windows 桌面版
 
-### 2.3 光计算平台
+1. 完整解压团队提供的 Windows x64 ZIP。
+2. 双击 `创建桌面图标.cmd`，以后从桌面打开 **WECG-LT**。也可以直接运行 `WECG-LT.exe`。
+3. 点击「用示例体验」，或导入心电照片、波形文件。
 
-- 光计算相关技术研究
-- 光计算系统与架构设计
-- 器件及计算模型研究
-- 光计算仿真与验证
-- LISIM 平台及相关工具集成
+桌面版打包了模型、CPU 推理和图片处理环境，可以离线分析。日常分析和历史回放无需 Docker。需要自行打包时，先在 Windows x64 上运行 `npm install`，下载脚本指定的 `electron-v45.5.0-win32-x64.zip`，再在 PowerShell 7 中运行下面的命令。产物位于 `dist/`。 [Electron 发布页](https://github.com/electron/electron/releases/tag/v45.5.0)
 
-### 2.4 平台管理
+```powershell
+./scripts/package-windows.ps1 -ElectronZip '<Electron ZIP 的实际路径>'
+```
 
-- 模块化功能组织
-- 前后端接口管理
-- 用户交互界面
-- 数据与历史记录管理
-- 软件部署与运行管理
+构建含 LTsim 的完整包时，先准备 `legacy/ltsim/` 中的项目快照和镜像，再给脚本追加 `-IncludeLTsim`。Docker 安装和桌面图标的操作见 [Windows 使用说明](desktop/使用说明.txt)。
 
-## 3. 技术架构（Architecture）
+### 微信小程序
 
-平台采用前后端分离与模块化设计思路。
+1. 用微信开发者工具导入 `frontend-wechat/`，并选择你有开发权限的 AppID。
+2. 编译后，在首页运行公开样例。这个流程可以在小程序内离线体验。
+3. 调用服务端处理照片或导入的波形时，把 HTTPS API 地址填入 `frontend-wechat/utils/config.js` 的 `developmentUrl` 或 `productionUrl`，并在微信公众平台配置 `request` 合法域名。 [微信合法域名配置入口](https://cloud.tencent.com/document/product/1811/123088)
 
-主要组成包括：
+### Docker 服务器部署
 
-- Frontend：负责用户交互、数据展示与功能操作。
-- Backend：负责业务逻辑、接口管理与数据处理。
-- AI Model：负责心电数据的模型推理与智能分析。
-- Optical Computing：负责光计算相关功能与仿真工具集成。
-- Data Management：负责数据存储、记录管理及相关数据处理。
+在 Linux 或 WSL 的 Bash 中，从项目根目录构建服务镜像。这个命令只将运行服务所需的文件送给 Docker。
 
-## 4. 项目目录（Directory Structure）
+```bash
+tar -cf - package.json deploy/Dockerfile backend/app backend/core \
+  backend/model/wecg-l3.json backend/model/pixel-model.json \
+  frontend-web/index.html frontend-web/classic.html \
+  frontend-web/src/plain.css frontend-web/src/server-transport.js |
+  docker build -f deploy/Dockerfile --target release -t wecg-lt:web -
 
-项目目录以实际仓库文件为准，主要功能模块包括：
+docker run -d --name wecg-lt-web --restart unless-stopped \
+  -p 127.0.0.1:8765:8765 wecg-lt:web
 
-- frontend-web：Web 前端
-- frontend-wechat：微信小程序前端（如保留）
-- backend：后端服务
-- model：模型相关文件与推理模块（如纳入仓库）
-- docs：项目文档
-- scripts：辅助脚本
+curl -fsS http://127.0.0.1:8765/api/health
+```
 
-## 5. 技术栈（Tech Stack）
+公网部署时，在 HTTPS 网关上将网页和 API 转发到该服务。示例命令把端口绑定在宿主机回环地址，适合同机反向代理。使用其他主机的网关时，需要配置网关到服务的网络路径。 [Docker 端口发布](https://docs.docker.com/engine/network/port-publishing/)
 
-项目涉及的技术方向包括：
+### 实时 LTsim 仿真
 
-- Artificial Intelligence
-- ECG Signal Processing
-- Machine Learning / Deep Learning
-- Web Development
-- Backend Services
-- Optical Computing
-- Circuit and System Simulation
+专业版保留历史仿真结果，可以随软件直接回放。需要现场重算时，使用含 LTsim 的工程快照和镜像，准备 WSL 2、Docker 的 Linux 容器环境、Python 依赖及有效的 LTsim 授权。在桌面版的「LTsim 仿真」菜单可以检查和导入项目镜像，再打开已经在终端启动的仿真服务。 [LTsim 恢复与启动](desktop/恢复与启动.md)
 
-具体框架、语言及版本以各模块实际配置为准。
+## 技术架构
 
-## 6. 安装与运行（Installation）
+```mermaid
+flowchart LR
+    A["数字 ECG 波形"] --> C["统一输入规格"]
+    B["ECG 照片"] --> D["刻度校验、网格抑制与波形还原"]
+    D --> C
+    C --> E["R 峰定位、RR 间期与 5 × 128 特征"]
+    E --> F["WECG-L3 严格 uint4 CPU 推理"]
+    F --> G["模型得分、筛查提示与波形回顾"]
+```
 
-项目部署与运行方式根据实际开发环境和模块配置确定。
+网页使用 HTML、CSS 和 JavaScript，由 Node.js API 同时提供静态页面与推理服务。图片解码与像素处理使用 sharp。Windows 版由 Electron 启动本机服务，微信小程序使用原生小程序页面和组件。WECG-L3 将心电事件特征送入三层一维卷积和两层线性运算，按固定阈值输出房颤二分类提示。
 
-正式部署文档将在完成环境整理、依赖配置及服务器部署后补充。
+| 路径 | 内容 |
+| --- | --- |
+| `frontend-web/` | 网页及样例、检测、结果、记录和专业版界面 |
+| `frontend-wechat/` | 微信小程序页面、离线样例和 API 客户端 |
+| `backend/app/` | Node.js API、服务和请求校验 |
+| `backend/core/`、`backend/model/` | 心电和图像预处理、CPU 推理、模型权重 |
+| `desktop/`、`scripts/` | Electron 应用、Windows 打包和工程辅助脚本 |
+| `deploy/` | 服务器 Dockerfile |
+| `examples/`、`tests/`、`docs/` | 公开样例、回归测试和接口文档 |
+| `research/`、`legacy/ltsim/` | 研发资料索引和 LTsim 环境恢复资料 |
 
-## 7. 开发计划（Roadmap）
+## API 与测试
 
-- [ ] 完善心电分析功能
-- [ ] 优化模型推理与服务接口
-- [ ] 完善前后端协同机制
-- [ ] 整合光计算相关功能
-- [ ] 完善 LISIM 平台相关工具集成
-- [ ] 建立完整的软件部署与运行机制
-- [ ] 完善项目文档与使用说明
+| 方法与路径 | 用途 |
+| --- | --- |
+| `GET /api/health` | 检查服务、权重版本和输入规格 |
+| `POST /api/analyze/waveform` | 分析标准波形，返回模型得分和心搏位置 |
+| `POST /api/images/calibrate` | 核对所选图片区域的时间及幅值刻度 |
+| `POST /api/images/digitize` | 还原标准数字波形，供用户确认 |
 
-## 8. 项目声明（Disclaimer）
+在服务运行时，用仓库里的公开波形验证接口。
 
-本项目主要面向科研探索、技术开发、软件测试与教学实践。
+```bash
+curl -fsS -H 'Content-Type: application/json' \
+  --data-binary @examples/waveform.json \
+  http://127.0.0.1:8765/api/analyze/waveform
+```
 
-涉及心电分析的功能及模型输出不应直接作为临床诊断依据。正式医疗应用需要经过相应的安全性、有效性验证及合规评估。
+运行 `npm test` 可检查后端 API、波形推理、图片处理和小程序关键流程。请求字段、文件限制及图片标定示例见 [API 文档](docs/API.md)。
 
----
+## 数据来源与项目许可
 
-## 9. License
+`examples/` 中的波形和图片来自 Zheng、Guo、Chu 发布的 PhysioNet ECG Arrhythmia v1.0.0。示例选取 JS00001 的Ⅱ导联，重采样至 250 Hz，样例 PNG 由该波形绘制。原数据采用 CC BY 4.0。 [数据集与引用信息](https://physionet.org/content/ecg-arrhythmia/1.0.0/) · [原始论文](https://doi.org/10.1038/s41598-020-59821-7) · [PhysioNet 平台引用](https://doi.org/10.1038/s44360-026-00096-z) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-项目许可证及开源范围将在后续根据项目知识产权归属和授权情况确定。
+项目级许可证待确定。项目代码、模型权重及其分发范围以项目权利人发布的许可声明为准。LTsim 及其他第三方组件适用各自的许可证或授权条款。
+
+## 开发计划
+
+- [ ] 扩充不同心电纸版式、网格颜色和拍摄条件下的图片验证样本。
+- [ ] 完善固定 HTTPS 域名部署与小程序真机联调。
+- [ ] 补充 WECG-L3 CPU 推理与 LTsim 现场仿真的复现文档。
+
+## 使用范围
+
+WECG-LT 面向科研、教学和技术演示。模型输出仅供筛查参考，不应直接作为临床诊断依据。正式医疗应用需要另行完成安全性、有效性验证和合规评估。
