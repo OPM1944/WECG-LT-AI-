@@ -29,7 +29,7 @@ npm install
 npm start
 ```
 
-浏览器打开 [大众版](https://encouraging-cave-joyce-sealed.trycloudflare.com/)、[原版](https://encouraging-cave-joyce-sealed.trycloudflare.com/) 或 [专业版](https://encouraging-cave-joyce-sealed.trycloudflare.com/)。也可以从网页顶部切换版本。
+浏览器打开 [网页端](https://encouraging-cave-joyce-sealed.trycloudflare.com/)。也可以从网页顶部切换版本。
 
 ### Windows 桌面版
 
