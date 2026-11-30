@@ -1,0 +1,30 @@
+{
+  "format": "wecg_lt_live_demo_migration_bundle_v1",
+  "teamRegistrationId": "CICC1000947",
+  "createdAt": "2026-07-22T22:21:56+08:00",
+  "payloadFiles": 120,
+  "payloadBytes": 25548556,
+  "checkpointSha256": "890c0dedde017dfc10bb0efc315d246ebcd6aaf1b7414df6e393f071ee7796bb",
+  "dockerImage": {
+    "tag": "ltsim:ccic",
+    "expectedId": "sha256:bef282fe8e4c44e8eb283ee68765691d89c4c354de441f47626c351fff1ab91b",
+    "included": false,
+    "sourceSizeBytes": 3789388910
+  },
+  "authorizationIncluded": false,
+  "deviceCodesIncluded": false,
+  "validation": {
+    "archiveInstallAndChecksums": "PASS",
+    "dataContract": "PASS",
+    "nativeMigrationSmoke": {
+      "status": "PASS",
+      "backend": "ltsim",
+      "batchSize": 1,
+      "nativeShots": 1,
+      "recordId": "JS00001",
+      "strictPrediction": 1,
+      "observedPrediction": 1,
+      "predictionAgreement": true
+    }
+  }
+}
