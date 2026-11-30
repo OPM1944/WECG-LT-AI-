@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f5f7f7" />
+  <meta name="color-scheme" content="light dark" />
+  <title>WECG-LT · Chapman ECG 现场演示</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-theme="light" data-power="off" data-run-mode="replay">
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#screening" aria-label="WECG-LT 首页">
+        <span><small>ECG RESEARCH DEMO</small><strong>WECG<em>-LT</em></strong></span>
+      </a>
+
+      <p class="nav-label">现场工作区</p>
+      <nav aria-label="主导航">
+        <button class="nav active" data-target="screening"><span>◉</span>现场推理</button>
+        <button class="nav" data-target="official"><span>↗</span>native 进度</button>
+        <button class="nav" data-target="records"><span>⌁</span>test 遍历</button>
+        <button class="nav" data-target="history"><span>▤</span>本场记录</button>
+        <button class="nav" data-target="pipeline"><span>◇</span>模型流程</button>
+        <button class="nav" data-target="evidence"><span>□</span>证据边界</button>
+        <button class="nav" data-target="team"><span>○</span>团队分工</button>
+      </nav>
+
+      <div class="side-state">
+        <span class="state-dot" id="sideStateDot"></span>
+        <span id="sideStateLabel">连接数据源</span>
+        <b>WECG-L3 · uint4</b>
+        <small>Chapman test · 1,537 人</small>
+      </div>
+
+      <div class="assistant-frame text-only" aria-label="现场提示">
+        <p><strong>现场提示</strong><span id="assistantText">正在载入 WECG-L3 完整结果</span></p>
+      </div>
+      <footer><span>Lead II · 250 Hz</span><span>研究演示</span></footer>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <span class="mobile-brand">WECG-LT</span>
+          <span class="crumb">ECG RESEARCH / CHAPMAN OFFICIAL TEST</span>
+        </div>
+        <div class="top-actions">
+          <span class="source-pill" id="sourcePill">READ-ONLY SOURCE</span>
+          <span class="status" id="topStatus"><i></i><b id="systemStatus">CONNECTING</b></span>
+          <button id="themeToggle" class="icon-btn" title="切换主题" aria-label="切换主题">◐</button>
+          <button id="fullscreenBtn" class="icon-btn" title="全屏" aria-label="全屏">⛶</button>
+        </div>
+      </header>
+
+      <section id="screening" class="section hero-section">
+        <div class="heading">
+          <div class="heading-copy">
+            <span class="kicker">SINGLE-LEAD · ALWAYS-ON RESEARCH DEMO</span>
+            <h1>单导联心电 <em>现场推理</em></h1>
+            <p>单导联连续监测适合可穿戴设备、家庭与基层筛查。把节律模型放在端侧，可减少原始波形的持续上传，也更适合常开、低功耗的工作方式。</p>
+          </div>
+          <button id="powerButton" class="power" type="button">
+            <span aria-hidden="true">⏻</span>
+            <span><small id="powerEyebrow">WECG-L3 · ONE-SHOT REPLAY</small><b id="powerLabel">开始 1 人回放</b></span>
+            <i></i>
+          </button>
+        </div>
+
+        <div class="mode-console" aria-label="推理模式">
+          <div class="mode-tabs" id="modeTabs">
+            <button class="mode-tab selected" data-mode="replay" type="button">
+              <span class="mode-icon">↺</span>
+              <span><b>完整结果回放</b><small>WECG-L3 · 每条 bs=1、one-shot</small></span>
+            </button>
+            <button class="mode-tab" data-mode="fresh" type="button">
+              <span class="mode-icon">●</span>
+              <span><b>现场 native · 单条至全量</b><small>常驻 LTsim 逐人执行 bs=1、one-shot</small></span>
+            </button>
+          </div>
+          <div class="mode-truth" id="modeTruth">
+            <span class="truth-badge replay">WECG-L3 · COMPLETE TEST REPLAY</span>
+            <p id="modeDescription">完整 1,537 人统一结果流：每行都来自 bs=1、one-shot native 落盘结果；动画只是回放，不重新推理。</p>
+          </div>
+        </div>
+
+        <div class="live-grid">
+          <article class="wave-card">
+            <div class="card-head">
+              <div><span class="kicker">LEAD II · REAL CHAPMAN TRACE</span><h2 id="recordTitle">等待选择记录</h2></div>
+              <div class="record-badges"><span id="dataBadge">CONNECTING</span><b>bs=1</b><b>one-shot</b><b>250 Hz</b><b>10.0 s</b></div>
+            </div>
+            <div class="wave-stage">
+              <canvas id="ecgCanvas" aria-label="Chapman test 单导联 ECG 波形"></canvas>
+              <div class="scan-cursor" id="scanCursor"></div>
+              <div class="wave-off" id="waveOff"><span>⌁</span><b>准备读取真实 Lead II</b><small>连接只读服务后开始</small></div>
+            </div>
+            <div class="signal-foot">
+              <span><i class="dot green"></i><b id="sampleCount">2,500</b> samples</span>
+              <span id="durationValue">10.0 s · median centered</span>
+              <span id="rangeValue">range — mV</span>
+            </div>
+          </article>
+
+          <article class="inference-card">
+            <div class="card-head">
+              <div><span class="kicker">NATIVE LTSIM OUTPUT</span><h2>逐人推理状态</h2></div>
+              <span class="run-state" id="runState">IDLE</span>
+            </div>
+            <div class="risk-orb" id="riskOrb">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"></circle><circle id="probRing" cx="60" cy="60" r="52"></circle></svg>
+              <div><strong id="probability">—</strong><span>AFIB score</span></div>
+            </div>
+            <div class="risk-copy"><strong id="riskLabel">等待推理</strong><span id="riskMeta">official threshold 0.385</span></div>
+            <div class="neural-flow" id="neuralFlow" aria-label="模型数据流">
+              <span>Lead II</span><b></b><span>5×128 节律序列</span><b></b><span>Conv × 3</span><b></b><span>FC × 2</span>
+            </div>
+            <div class="worker-control" id="workerControl">
+              <div>
+                <span>LTsim runtime</span>
+                <b id="workerState">尚未启动</b>
+                <small id="workerDetail">先完成容器、授权、模型与 MVM 缓存预热</small>
+              </div>
+              <button id="workerButton" type="button">启动 LTsim</button>
+            </div>
+            <div class="batch-control">
+              <div class="live-selector">
+                <label for="liveIndex">现场起始记录</label>
+                <span>Test</span>
+                <input id="liveIndex" type="number" min="1" max="1537" value="2" inputmode="numeric">
+                <small>仅载入波形，推理完成前不显示标签</small>
+              </div>
+              <span id="batchCaption">完整结果回放人数</span>
+              <div id="batchButtons">
+                <button class="selected" data-count="1" type="button">1</button>
+                <button data-count="2" type="button">2</button>
+                <button data-count="5" type="button">5</button>
+                <button data-count="10" type="button">10</button>
+                <button data-count="20" type="button">20</button>
+                <button data-count="all" type="button">全量</button>
+              </div>
+              <div class="full-parallel" id="fullParallelPanel" hidden>
+                <div class="full-warm-control" id="fullWarmControl">
+                  <div>
+                    <span>FULL LTSIM POOL</span>
+                    <b id="fullWarmState">尚未预热</b>
+                    <small id="fullWarmDetail">按全量并行配置启动全部 worker，并等待模型与 MVM 缓存 READY</small>
+                  </div>
+                  <button id="fullWarmButton" type="button">预热全量池</button>
+                </div>
+                <div class="full-parallel-head">
+                  <span>FULL NATIVE · <b id="fullParallelShape">workers × threads</b></span>
+                  <strong id="fullParallelState">IDLE</strong>
+                </div>
+                <div class="full-parallel-track"><span id="fullParallelBar"></span></div>
+                <div class="full-parallel-foot">
+                  <b id="fullParallelCount">0 / 1,537</b>
+                  <small id="fullParallelDetail">逐人 bs=1、one-shot；并行只缩短全量周转时间</small>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="terminal-card">
+          <div class="terminal-head"><span><i></i><i></i><i></i></span><b id="terminalSource">browser://wecg-l3/read-only-native-stream</b><strong id="terminalState">CONNECTING</strong></div>
+          <div id="terminal" class="terminal" role="log" aria-live="polite"><p><time>--:--:--</time><b>LOCAL</b><span>等待读取 official heartbeat 与 summary。</span></p></div>
+        </article>
+      </section>
+
+      <section id="official" class="section">
+        <div class="section-head">
+          <div><span class="kicker">WECG-L3 · COMPLETE RESULT STREAM</span><h2>Chapman test 全量结果</h2><p>1,537 条测试记录均按 bs=1、one-shot 执行；页面读取统一证据文件，并保留逐人波形与模型输出。</p></div>
+          <span class="official-state" id="officialState">CONNECTING</span>
+        </div>
+
+        <article class="progress-card">
+          <div class="progress-primary">
+            <div class="progress-count"><strong id="officialCompleted">—</strong><span>/ <b id="officialExpected">1,537</b> 人</span></div>
+            <div class="progress-track"><span id="officialProgressBar"></span></div>
+            <div class="progress-caption"><b id="officialPercent">—</b><span id="progressCaption">等待状态文件</span></div>
+          </div>
+          <div class="telemetry-grid">
+            <div><span>ETA</span><b id="officialEta">—</b><small id="etaNote">heartbeat estimate</small></div>
+            <div><span>最近记录</span><b id="officialLastRecord">—</b><small id="lastRecordNote">sample —</small></div>
+            <div><span>单样本评分接口</span><b id="officialGazelle">—</b><small>gazelle_latency(bs=1)</small></div>
+            <div><span>最后更新</span><b id="officialUpdated">—</b><small id="updatedAge">—</small></div>
+          </div>
+        </article>
+
+        <div class="metric-heading"><span id="metricScope">阶段指标 · 等待 summary</span><small id="metricInterpretation">只有 summary.complete = true 时标为最终指标</small></div>
+        <div class="metrics-grid" id="officialMetrics"></div>
+        <div class="result-interpretation" id="resultInterpretation" hidden></div>
+        <div class="artifact-strip" id="artifactList"><span>读取：</span><code>ltsim_heartbeat_latest.json</code><code>ltsim_summary.json</code></div>
+      </section>
+
+      <section id="records" class="section records-section">
+        <div class="section-head">
+          <div><span class="kicker">REAL DATA TRAVERSAL · 1,537 PATIENTS</span><h2>Chapman test 逐人遍历</h2><p>索引与 Lead II 直接对应固定 test manifest；回放记录均为 bs=1、one-shot，现场模式在结果返回前不显示标签。</p></div>
+          <span class="read-only-pill">READ ONLY</span>
+        </div>
+
+        <div class="record-browser">
+          <div class="browser-controls">
+            <button id="testPrev" type="button" aria-label="上一位">←</button>
+            <label>TEST PATIENT <input id="testIndex" type="number" min="1" value="1" /><span>/ <b id="testTotal">1,537</b></span></label>
+            <button id="testNext" type="button" aria-label="下一位">→</button>
+          </div>
+          <div class="test-result">
+            <div><span>记录</span><b id="testRecord">—</b></div>
+            <div><span>native 状态</span><b id="testState">—</b></div>
+            <div><span>observed 输出</span><b id="testPrediction">—</b></div>
+            <div><span>AFIB score</span><b id="testScore">—</b></div>
+            <div><span>标签</span><b id="testTarget">完成后显示</b></div>
+            <div><span>strict agreement</span><b id="testAgreement">—</b></div>
+          </div>
+          <div class="test-wave-wrap">
+            <canvas id="testCanvas" aria-label="Chapman test Lead II 波形"></canvas>
+            <div class="canvas-message" id="testCanvasMessage">正在读取 Lead II…</div>
+          </div>
+          <div class="record-rail" id="recordRail" aria-label="附近 test 记录"></div>
+        </div>
+      </section>
+
+      <section id="history" class="section">
+        <div class="section-head">
+          <div><span class="kicker">THIS DEMO SESSION</span><h2>本场推理记录</h2><p>只记录本次浏览器会话的模型输出；现场执行与完整结果回放逐行标明。</p></div>
+          <button id="clearHistory" class="quiet-btn" type="button">清空本地记录</button>
+        </div>
+        <div id="batchSummary" class="summary empty"><span>尚无完整批次</span></div>
+        <div class="table-wrap"><table><thead><tr><th>时间</th><th>test 索引</th><th>记录</th><th>模型输出</th><th>AFIB score</th><th>执行口径</th><th>来源</th></tr></thead><tbody id="historyBody"><tr class="empty-row"><td colspan="7">启动一次现场演示后显示结果</td></tr></tbody></table></div>
+      </section>
+
+      <section id="pipeline" class="section">
+        <div class="section-head">
+          <div><span class="kicker">DISTILLATION / UINT4 / GAZELLE TWIN</span><h2>训练期充分优化，部署图保持简洁</h2><p>教师蒸馏、固定量程 QAT 与 Gazelle 孪生误差只参与训练；导出的 WECG-L3 始终是 3 层卷积、2 层线性、一次 native forward。</p></div>
+          <button id="pipelinePlay" class="primary-small" type="button">▶ 重放网络</button>
+        </div>
+        <article class="pipeline-demo">
+          <div class="rf-panel">
+            <canvas id="rfCanvas" aria-label="时间感受野示意波形"></canvas>
+            <div id="rfWindow" class="rf-window"><span>temporal RF</span></div>
+            <p><b id="stageTitle">Lead II</b><span id="stageDetail">真实 10 秒单导联输入</span></p>
+          </div>
+          <div class="transform-panel">
+            <div id="stageViz" class="stage-viz" aria-label="WECG-L3 网络动画"></div>
+            <div class="stage-legend"><span><i class="kept"></i>通道状态</span><span><i class="pulse"></i>当前 LTsim MVM</span></div>
+            <div class="stage-progress"><span id="stageProgress"></span></div>
+          </div>
+        </article>
+        <div id="pipelineStages" class="pipeline-stages"></div>
+        <div class="shape-strip" id="shapeStrip"><span>official dense MVM shapes</span></div>
+        <div class="optimization-chain" aria-label="训练到部署证据链">
+          <div><span>节律表示</span><b>5×128 event sequence</b><small>波形、心搏差异与 RR 变化</small></div>
+          <i>→</i>
+          <div><span>教师蒸馏</span><b>long-context margin</b><small>训练期知识迁移</small></div>
+          <i>→</i>
+          <div><span>fixed uint4</span><b>固定量程 QAT</b><small>11,769 参数 · 5 次 LTsim MVM</small></div>
+          <i>→</i>
+          <div><span>Gazelle twin</span><b>训练期误差建模</b><small>部署不增加层</small></div>
+          <i>→</i>
+          <div><span>native 确认</span><b>bs=1 · one-shot</b><small>1455 / 1537 · 94.6649%</small></div>
+        </div>
+      </section>
+
+      <section id="evidence" class="section">
+        <div class="section-head">
+          <div><span class="kicker">EVIDENCE & CLAIM BOUNDARIES</span><h2>每一种状态都说清来源</h2><p>native 指 LTsim 原生模拟器执行，不代表物理芯片实测；单样本评分时间采用 gazelle_latency(bs=1)=0.18102044 s。</p></div>
+        </div>
+        <div class="evidence-grid" id="evidenceGrid"></div>
+        <article class="boundary-card">
+          <div><span>完整结果回放</span><b>统一 1,537 人结果流</b><small>只读既有 one-shot 结果；播放动画不计作新推理。</small></div>
+          <div><span>fresh native</span><b>页面按钮启动常驻 LTsim</b><small>live 服务启用后，主按钮完成容器、模型与 MVM 缓存预热；随后逐条 bs=1、one-shot。</small></div>
+          <div><span>模型边界</span><b>strict uint4 / native LTsim</b><small>两种路径分别报告；现场结果保留独立时间戳与哈希凭据。</small></div>
+        </article>
+        <article class="legacy-note">
+          <span>RUN-TIME CONSISTENCY</span>
+          <p>回放、现场服务、技术文档和演示视频均指向同一个 <b>WECG-L3</b> checkpoint；页面不再读取早期模型的数据文件。</p>
+        </article>
+      </section>
+
+      <section id="team" class="section team-section">
+        <div class="section-head">
+          <div><span class="kicker">TEAM RESPONSIBILITIES</span><h2>团队分工</h2><p>现场统一使用队员 1 / 2 / 3 的职责占位。</p></div>
+        </div>
+        <div class="team-grid">
+          <article><span>队员 1</span><b>整体规划与方法设计</b><small>任务拆解、方法路线与证据口径</small></article>
+          <article><span>队员 2</span><b>前端系统与 PPT</b><small>现场交互、可视化与演示组织</small></article>
+          <article><span>队员 3</span><b>模型训练、LTsim 部署与性能调优</b><small>训练验证、部署闭环与性能检查</small></article>
+        </div>
+      </section>
+
+      <footer class="disclaimer">研究演示，不构成临床诊断 · AFIB 风险提示需由专业医疗人员结合完整信息复核</footer>
+    </main>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

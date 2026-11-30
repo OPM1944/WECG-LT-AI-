@@ -1,0 +1,15 @@
+{
+  "format": "wecg_l3_tailrisk_twin_full_validation_v1",
+  "metrics": {
+    "threshold": 0.38499999999999995,
+    "accuracy": 0.9551073519843851,
+    "sensitivity": 0.9850187265917603,
+    "specificity": 0.9488188976377953,
+    "macro_f1": 0.9280999047460856,
+    "tp": 263,
+    "tn": 1205,
+    "fp": 65,
+    "fn": 4
+  },
+  "elapsed_s": 19.914407968521118
+}

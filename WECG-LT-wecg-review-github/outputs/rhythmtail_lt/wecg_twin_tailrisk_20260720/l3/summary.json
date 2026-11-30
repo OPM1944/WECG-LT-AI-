@@ -1,0 +1,62 @@
+{
+  "format": "ecg_wecg_twin_tailrisk_v1",
+  "source_checkpoint": "outputs/rhythmtail_lt/wecg_cross_kd_20260720/l3_strict_qat/best.pt",
+  "parameters": 11769,
+  "activation_scales": {
+    "input": 0.10160103638966879,
+    "pooled": 0.36428356170654297,
+    "fc": 0.31391998926798503,
+    "conv1": 0.11398409207661947,
+    "conv2": 0.17745248476664224
+  },
+  "baseline": {
+    "strict": {
+      "threshold": 0.4499999999999999,
+      "accuracy": 0.955757970071568,
+      "sensitivity": 0.9887640449438202,
+      "specificity": 0.9488188976377953,
+      "macro_f1": 0.9292322775999262,
+      "tp": 264,
+      "tn": 1205,
+      "fp": 65,
+      "fn": 3
+    },
+    "twin_gate": {
+      "threshold": 0.4149999999999999,
+      "accuracy": 0.9609375,
+      "sensitivity": 0.9803921568627451,
+      "specificity": 0.9560975609756097,
+      "macro_f1": 0.9421076436001808,
+      "tp": 50,
+      "tn": 196,
+      "fp": 9,
+      "fn": 1
+    }
+  },
+  "selected": {
+    "epoch": 3,
+    "strict": {
+      "threshold": 0.38499999999999995,
+      "accuracy": 0.955757970071568,
+      "sensitivity": 0.9887640449438202,
+      "specificity": 0.9488188976377953,
+      "macro_f1": 0.9292322775999262,
+      "tp": 264,
+      "tn": 1205,
+      "fp": 65,
+      "fn": 3
+    },
+    "twin_gate": {
+      "threshold": 0.4149999999999999,
+      "accuracy": 0.9609375,
+      "sensitivity": 0.9803921568627451,
+      "specificity": 0.9560975609756097,
+      "macro_f1": 0.9421076436001808,
+      "tp": 50,
+      "tn": 196,
+      "fp": 9,
+      "fn": 1
+    }
+  },
+  "elapsed_seconds": 18.832087755203247
+}
