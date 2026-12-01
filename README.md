@@ -29,7 +29,7 @@ npm install
 npm start
 ```
 
-浏览器打开 [大众版](https://wishes-glow-comparable-nylon.trycloudflare.com/)、[原版](https://wishes-glow-comparable-nylon.trycloudflare.com/classic/)、[专业版](https://wishes-glow-comparable-nylon.trycloudflare.com/#professional)。也可以从网页顶部切换版本。
+浏览器打开 [大众版](https://demo.wecglt.cn/)、[原版](https://demo.wecglt.cn/classic/)、[专业版](https://demo.wecglt.cn/#professional)。也可以从网页顶部切换版本。
 
 ### Windows 桌面版
 
